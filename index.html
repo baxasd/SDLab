@@ -93,9 +93,6 @@
 
   .task{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
   .task h3{margin:0 0 4px;font-size:17px}
-  .task .badge{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:2px}
-  .badge.easy{background:var(--green-bg);color:var(--green)}
-  .badge.mid{background:var(--amber-bg);color:var(--amber)}
   .tcode{font-family:var(--mono);font-size:14px;background:#f7f6f2;border-radius:10px;padding:12px 16px;line-height:2.1;white-space:pre-wrap}
   .tcode input{font-family:var(--mono);font-size:14px;padding:3px 8px;border:1.5px solid #85b7eb;border-radius:6px;background:#fff;width:230px;max-width:100%}
   .tcode input.small{width:70px}
@@ -221,7 +218,6 @@ print(func(3))</div>
     <h2>Your turn</h2>
     <p class="sub">Fill the gaps. Stuck? Open a hint.</p>
     <div class="task" id="task1"></div>
-    <div class="task" id="task2"></div>
   </section>
 </main>
 
@@ -486,7 +482,7 @@ document.getElementById('oReset').onclick = oReset;
 function makeTask(id, cfg) {
   const root = document.getElementById(id);
   root.innerHTML = `
-    <h3>${cfg.title}<span class="badge ${cfg.level}">${cfg.levelText}</span></h3>
+    <h3>${cfg.title}</h3>
     <p class="sub" style="margin-bottom:10px">${cfg.desc}</p>
     <div class="tcode">def ${cfg.name}(n):
     if n == ${cfg.baseN}:
@@ -555,7 +551,7 @@ function makeTask(id, cfg) {
 }
 
 makeTask('task1', {
-  title: 'Double a number', level: 'easy', levelText: 'Warm-up',
+  title: 'Double a number',
   desc: '<code>double(4)</code> should return <code>8</code>. Only use <code>+</code>.',
   name: 'double', baseN: 0, baseVal: 0,
   rec: (n, f) => 2 + f(n - 1),
@@ -567,21 +563,6 @@ makeTask('task1', {
   solBase: '0', solRec: '2 + double(n - 1)',
   explain: '"Double n is 2 plus double of one less. Double 0 is 0."',
   win: 'Each call adds 2 and passes a smaller problem on.'
-});
-
-makeTask('task2', {
-  title: 'Factorial', level: 'mid', levelText: 'Main task',
-  desc: '<code>factorial(4)</code> is 4 × 3 × 2 × 1 = <code>24</code>.',
-  name: 'factorial', baseN: 1, baseVal: 1,
-  rec: (n, f) => n * f(n - 1),
-  hints: [
-    'What is factorial of 1? Nothing left to multiply.',
-    'In 4 × 3 × 2 × 1, the tail 3 × 2 × 1 is <code>factorial(3)</code>.',
-    'So <code>factorial(4) = 4 × factorial(3)</code>. Swap 4 for <code>n</code>.'
-  ],
-  solBase: '1', solRec: 'n * factorial(n - 1)',
-  explain: '"Factorial n is n times factorial of one less. Factorial 1 is 1."',
-  win: 'Try it in the tracer above. Bonus: what happens with n = 0?'
 });
 </script>
 </body>
